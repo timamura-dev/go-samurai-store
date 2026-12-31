@@ -1,4 +1,4 @@
-module github.com/timamuradev01-dot/go-samurai-store/backend
+module github.com/timamura-dev/go-samurai-store/backend
 
 go 1.27.1
 

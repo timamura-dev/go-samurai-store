@@ -12,7 +12,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/timamuradev01-dot/go-samurai-store/backend/internal/database"
+	"github.com/timamura-dev/go-samurai-store/backend/internal/database"
 )
 
 // --- 1. 型定義（struct） ---
@@ -40,6 +40,7 @@ type ReviewRequest struct {
 	Rating  int    `json:"rating" binding:"required,min=1,max=5"` // 星の数（1-5）
 	Content string `json:"content" binding:"required"`
 }
+
 // --- 2. ハンドラ定義 ---
 
 // 指定された商品IDのレビュー一覧を取得する関数（GET /api/products/:id/reviews）

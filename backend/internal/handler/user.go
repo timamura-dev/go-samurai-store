@@ -11,7 +11,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/timamuradev01-dot/go-samurai-store/backend/internal/database"
+	"github.com/timamura-dev/go-samurai-store/backend/internal/database"
 )
 
 // --- 1. 型定義（struct） ---
@@ -42,6 +42,7 @@ type PasswordUpdateRequest struct {
 	OldPassword string `json:"oldPassword" binding:"required"`
 	NewPassword string `json:"newPassword" binding:"required"`
 }
+
 // --- 2. ハンドラ定義 ---
 
 // 会員登録を行う関数

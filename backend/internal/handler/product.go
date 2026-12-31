@@ -12,21 +12,21 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/timamuradev01-dot/go-samurai-store/backend/internal/database"
+	"github.com/timamura-dev/go-samurai-store/backend/internal/database"
 )
 
 // --- 1. 型定義（struct） ---
 
 // 商品一覧用の構造体
 type ProductListItem struct {
-	ID        int       `json:"id"`
-	Name      string    `json:"name"`
-	Price     int       `json:"price"`
-	Stock     int       `json:"stock"`
-	ImageURL  *string   `json:"image_url"` // NULL許容
+	ID          int       `json:"id"`
+	Name        string    `json:"name"`
+	Price       int       `json:"price"`
+	Stock       int       `json:"stock"`
+	ImageURL    *string   `json:"image_url"` // NULL許容
 	ReviewAvg   float64   `json:"review_avg"`
 	ReviewCount int       `json:"review_count"`
-	UpdatedAt time.Time `json:"updated_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
 }
 
 // 商品詳細用の構造体
@@ -60,10 +60,10 @@ type ProductsPageData struct {
 
 // トップページ用の構造体
 type HomePageProduct struct {
-	ID       int     `json:"id"`
-	Name     string  `json:"name"`
-	Price    int     `json:"price"`
-	ImageURL *string `json:"image_url"`
+	ID          int     `json:"id"`
+	Name        string  `json:"name"`
+	Price       int     `json:"price"`
+	ImageURL    *string `json:"image_url"`
 	ReviewAvg   float64 `json:"review_avg"`
 	ReviewCount int     `json:"review_count"`
 }
@@ -182,7 +182,7 @@ func GetProductsHandler(c *gin.Context) {
 			LIMIT ? OFFSET ?
 		`, whereClause, orderByClause) // %sの部分に変数whereClauseとorderByClauseが挿入される
 
-		// SQL文に渡すパラメータを準備する
+	// SQL文に渡すパラメータを準備する
 	queryParams := append(whereParams, perPage, offset)
 
 	// SQL文を実行する
@@ -213,7 +213,7 @@ func GetProductsHandler(c *gin.Context) {
 			&p.UpdatedAt,
 			&p.ReviewAvg,
 			&p.ReviewCount,
-			); err != nil {
+		); err != nil {
 			log.Printf("商品データのスキャンエラー: %v", err)
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "サーバーエラーが発生しました"})
 			return
@@ -233,13 +233,13 @@ func GetProductsHandler(c *gin.Context) {
 	// ページネーション情報を作成する
 	pagination := Pagination{
 		// CurrentPage: 1,  // 現在のページ
-		CurrentPage: page,       // 現在のページ
+		CurrentPage: page, // 現在のページ
 		// PerPage:     16, // 1ページあたりの商品数
-		PerPage:     perPage,    // 1ページあたりの商品数
+		PerPage: perPage, // 1ページあたりの商品数
 		// TotalItems:  3,  // 全商品数
-		TotalItems:  totalItems, // 全商品数
+		TotalItems: totalItems, // 全商品数
 		// TotalPages:  1,  // 総ページ数
-		TotalPages:  totalPages, // 総ページ数
+		TotalPages: totalPages, // 総ページ数
 	}
 
 	// 最終的なレスポンスの形にまとめる
@@ -252,7 +252,7 @@ func GetProductsHandler(c *gin.Context) {
 	c.JSON(http.StatusOK, response)
 }
 
-	// 商品詳細を返す関数
+// 商品詳細を返す関数
 func GetProductByIDHandler(c *gin.Context) {
 	// パスパラメータ（.../products/:idのうち、:idの部分）から「商品ID」を取得する
 	idStr := c.Param("id")
@@ -462,7 +462,7 @@ func GetHomePageProductsHandler(c *gin.Context) {
 				&p.ReviewAvg,
 				&p.ReviewCount,
 			); err != nil {
-			log.Printf("注目商品スキャンエラー: %v", err)
+				log.Printf("注目商品スキャンエラー: %v", err)
 				hotItemsErr = err
 				return
 			}

@@ -12,7 +12,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/timamuradev01-dot/go-samurai-store/backend/internal/database"
+	"github.com/timamura-dev/go-samurai-store/backend/internal/database"
 )
 
 // --- 1. 型定義（struct） ---

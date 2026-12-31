@@ -17,7 +17,7 @@ import (
 	"github.com/stripe/stripe-go/v83/checkout/session"
 	"github.com/stripe/stripe-go/v83/webhook"
 
-	"github.com/timamuradev01-dot/go-samurai-store/backend/internal/database"
+	"github.com/timamura-dev/go-samurai-store/backend/internal/database"
 )
 
 // --- 1. 型定義（struct） ---
@@ -135,8 +135,8 @@ func CreateCheckoutSessionHandler(c *gin.Context) {
 	// データベース接続を取得する
 	db := database.GetDB()
 
-	productIDs := []any{} // カート内の商品IDリストを格納するスライス
-	quantityMap := map[int]int{}  // 商品IDごとの数量を保持するマップ
+	productIDs := []any{}        // カート内の商品IDリストを格納するスライス
+	quantityMap := map[int]int{} // 商品IDごとの数量を保持するマップ
 	for _, item := range req.Items {
 		id, err := strconv.Atoi(item.ID)
 		if err != nil {

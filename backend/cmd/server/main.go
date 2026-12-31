@@ -13,9 +13,9 @@ import (
 	"github.com/golang-migrate/migrate/v4/database/mysql"
 	_ "github.com/golang-migrate/migrate/v4/source/file"
 
-	"github.com/timamuradev01-dot/go-samurai-store/backend/internal/database"
-	"github.com/timamuradev01-dot/go-samurai-store/backend/internal/handler"
-	"github.com/timamuradev01-dot/go-samurai-store/backend/internal/middleware"
+	"github.com/timamura-dev/go-samurai-store/backend/internal/database"
+	"github.com/timamura-dev/go-samurai-store/backend/internal/handler"
+	"github.com/timamura-dev/go-samurai-store/backend/internal/middleware"
 )
 
 func main() {

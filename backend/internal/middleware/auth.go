@@ -6,7 +6,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/timamuradev01-dot/go-samurai-store/backend/internal/handler"
+	"github.com/timamura-dev/go-samurai-store/backend/internal/handler"
 )
 
 // HTTPリクエストのクッキーに保存されたJWTトークンを検証するミドルウェア関数
